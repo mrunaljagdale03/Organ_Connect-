@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delete Doctor | Organ Connect</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #C62828;
+    --secondary: #1565C0;
+    --accent: #00897B;
+    --line: #E5E7EB;
+    --text-dark: #1F2937;
+    --shadow: 0 10px 24px rgba(0,0,0,0.08);
+    --gradient: linear-gradient(135deg, #C62828 0%, #1565C0 55%, #00897B 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f5f9ff, #fff8f8);
+}
+
+/* NAVBAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 25px;
+    background: #0f172a;
+}
+
+.top-btn {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+}
+
+/* PAGE */
+.page {
+    max-width: 500px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+/* HERO */
+.hero {
+    background: var(--gradient);
+    padding: 25px;
+    border-radius: 18px;
+    color: white;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+/* INPUT */
+label {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--secondary);
+}
+
+input {
+    width: 100%;
+    height: 42px;
+    margin-top: 6px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    padding: 10px;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--secondary);
+}
+
+/* BUTTON */
+.delete-btn {
+    width: 100%;
+    height: 45px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #C62828, #8E0000);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.delete-btn:hover {
+    transform: translateY(-2px);
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="topbar">
+    <form action="/home">
+        <button class="top-btn">🏠 Home</button>
+    </form>
+
+    <div>
+        <span style="color:white;">Hi {{session.get('username')}}!</span>
+        <form action="/logout" style="display:inline;">
+            <button class="top-btn">Logout</button>
+        </form>
+    </div>
+</div>
+
+<div class="page">
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>Delete Doctor</h1>
+        <p>Remove doctor records carefully from the system.</p>
+    </div>
+
+    <!-- FORM -->
+    <div class="card">
+        <form action="/del_doctor" method="POST">
+
+            <label>Doctor ID</label>
+            <input type="number" name="Doctor_ID" required>
+
+            <button class="delete-btn" type="submit">
+                🗑 Delete Doctor
+            </button>
+
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

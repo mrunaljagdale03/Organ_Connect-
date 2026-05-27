@@ -1,2 +1,5 @@
-# Organ_Connect-
-**Organ_Connect** is a healthcare web application that connects organ donors, recipients, and hospitals through a centralized platform. It simplifies organ donation and request management with secure user registration, donor/request forms, admin dashboard, and database management using Flask and MySQL/PostgreSQL.
+# Organ Donation and Procurement Network Management System
+## DBMS Course Project.
+#### Designed a database to efficiently organize data regarding organ transplantation network.
+#### Created back-end APIs using FLASK framework.
+#### For detailed information regarding the project, please refer DRAFT.pdf

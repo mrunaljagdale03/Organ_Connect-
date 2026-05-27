@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Admin | Organ Connect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #C62828;
+            --secondary: #1565C0;
+            --accent: #00897B;
+            --line: #E5E7EB;
+            --white: #FFFFFF;
+            --text-dark: #1F2937;
+            --text-muted: #6B7280;
+            --shadow-soft: 0 10px 24px rgba(15, 23, 42, 0.07);
+            --gradient-main: linear-gradient(135deg, #C62828 0%, #1565C0 55%, #00897B 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(21, 101, 192, 0.12), transparent 24%),
+                radial-gradient(circle at bottom right, rgba(198, 40, 40, 0.10), transparent 26%),
+                linear-gradient(135deg, #f5f9ff 0%, #f8fbff 45%, #fff8f8 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        .topbar {
+            padding: 16px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: rgba(15, 23, 42, 0.92);
+        }
+
+        .top-btn {
+            border: none;
+            border-radius: 10px;
+            padding: 10px 16px;
+            color: white;
+            background: rgba(255,255,255,0.1);
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .top-btn:hover {
+            background: linear-gradient(135deg, rgba(198,40,40,0.95), rgba(21,101,192,0.95));
+            transform: translateY(-2px);
+        }
+
+        .page {
+            max-width: 900px;
+            margin: auto;
+            padding: 30px 20px 40px;
+        }
+
+        .hero {
+            background: var(--gradient-main);
+            padding: 30px;
+            border-radius: 22px;
+            color: white;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            font-size: 14px;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .alert {
+            padding: 14px 16px;
+            border-radius: 14px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .alert-error {
+            background: rgba(198, 40, 40, 0.10);
+            color: #B91C1C;
+            border: 1px solid rgba(198, 40, 40, 0.18);
+        }
+
+        .alert-success {
+            background: rgba(0, 137, 123, 0.10);
+            color: #0F766E;
+            border: 1px solid rgba(0, 137, 123, 0.18);
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .message-box {
+            width: 100%;
+            min-height: 180px;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            padding: 14px;
+            font-size: 14px;
+            resize: vertical;
+            outline: none;
+            transition: 0.25s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .message-box:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 4px rgba(21, 101, 192, 0.10);
+        }
+
+        .helper-text {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .submit-wrap {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            border: none;
+            padding: 12px 28px;
+            border-radius: 15px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(21, 101, 192, 0.20);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .page {
+                padding: 20px 14px 30px;
+            }
+
+            .hero,
+            .form-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <form action="/home">
+            <button class="top-btn">🏠 Home</button>
+        </form>
+
+        <div>
+            <span style="color:white;">Hi {{session.get('username')}}!</span>
+            <form action="/logout" style="display:inline;">
+                <button class="top-btn">Logout</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="page">
+
+        <div class="hero">
+            <h1>Contact Admin</h1>
+            <p>Send your feedback, issue report, or message directly to the administrator through a clean and secure interface.</p>
+        </div>
+
+        {% if error == True %}
+            <div class="alert alert-error">❌ Something went wrong while sending your message. Please try again.</div>
+        {% endif %}
+
+        {% if success == True %}
+            <div class="alert alert-success">✅ Successfully sent your message or feedback to the admin.</div>
+        {% endif %}
+
+        <div class="form-card">
+            <form action="/contact_admin" method="POST">
+                <label class="form-label" for="message">Message</label>
+                <textarea id="message" class="message-box" name="message" placeholder="Write your message here..." required></textarea>
+
+                <div class="helper-text">
+                    Use this section to contact the admin for help, feedback, correction requests, or system-related issues.
+                </div>
+
+                <div class="submit-wrap">
+                    <button class="submit-btn" type="submit">Send Message</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>

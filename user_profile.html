@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Organ Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --gradient: linear-gradient(135deg,#C62828 0%,#1565C0 55%,#00897B 100%);
+            --line:#E5E7EB;
+            --shadow:0 10px 24px rgba(0,0,0,0.08);
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Poppins,sans-serif;
+            background:linear-gradient(135deg,#f5f9ff,#fff8f8);
+        }
+
+        .topbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:16px 28px;
+            background:#0f172a;
+        }
+
+        .top-btn{
+            background:rgba(255,255,255,.1);
+            color:#fff;
+            border:none;
+            border-radius:10px;
+            padding:10px 16px;
+            cursor:pointer;
+            font-family:Poppins,sans-serif;
+            font-size:14px;
+        }
+
+        .top-btn:hover{
+            background:rgba(255,255,255,.18);
+        }
+
+        .page{
+            max-width:1000px;
+            margin:auto;
+            padding:30px 20px;
+        }
+
+        .hero{
+            background:var(--gradient);
+            color:#fff;
+            border-radius:22px;
+            padding:30px;
+            margin-bottom:24px;
+            box-shadow:var(--shadow);
+        }
+
+        .hero h1{
+            font-family:"Playfair Display",serif;
+            font-size:34px;
+            margin-bottom:8px;
+        }
+
+        .hero p{
+            font-size:18px;
+        }
+
+        .card{
+            background:#fff;
+            border-radius:20px;
+            padding:24px;
+            box-shadow:var(--shadow);
+        }
+
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:16px;
+        }
+
+        .item{
+            background:#f8fbff;
+            border:1px solid var(--line);
+            border-radius:16px;
+            padding:16px;
+            min-height:95px;
+        }
+
+        .label{
+            font-size:12px;
+            font-weight:700;
+            color:#1565C0;
+            text-transform:uppercase;
+            margin-bottom:8px;
+            letter-spacing:.4px;
+        }
+
+        .value{
+            font-size:15px;
+            color:#1F2937;
+            font-weight:500;
+            word-break:break-word;
+        }
+
+        .msg{
+            margin-bottom:18px;
+            padding:14px 16px;
+            border-radius:12px;
+            font-size:14px;
+            font-weight:500;
+        }
+
+        .error{
+            background:#fff1f2;
+            color:#b91c1c;
+            border:1px solid #fecdd3;
+        }
+
+        .empty{
+            color:#6b7280;
+            font-style:italic;
+        }
+
+        @media (max-width:768px){
+            .grid{
+                grid-template-columns:1fr;
+            }
+
+            .hero h1{
+                font-size:28px;
+            }
+
+            .hero p{
+                font-size:16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <a href="/user_home">
+            <button class="top-btn" type="button">Dashboard</button>
+        </a>
+
+        <form action="/logout" method="get">
+            <button class="top-btn" type="submit">Logout</button>
+        </form>
+    </div>
+
+    <div class="page">
+        <div class="hero">
+            <h1>My Profile</h1>
+            <p>Review your personal profile registered in the system.</p>
+        </div>
+
+        <div class="card">
+            {% if error %}
+                <div class="msg error">{{ error }}</div>
+            {% endif %}
+
+            {% if user %}
+            <div class="grid">
+                <div class="item">
+                    <div class="label">User ID</div>
+                    <div class="value">{{ user.User_ID }}</div>
+                </div>
+
+                <div class="item">
+                    <div class="label">Name</div>
+                    <div class="value">{{ user.Name or 'Not Available' }}</div>
+                </div>
+
+                <div class="item">
+                    <div class="label">Date of Birth</div>
+                    <div class="value">{{ user.Date_of_Birth or 'Not Available' }}</div>
+                </div>
+
+                <div class="item">
+                    <div class="label">Medical Insurance</div>
+                    <div class="value">{{ user.Medical_insurance if user.Medical_insurance is not none else 'Not Available' }}</div>
+                </div>
+
+                <div class="item">
+                    <div class="label">Medical History</div>
+                    <div class="value">{{ user.Medical_history or 'Not Available' }}</div>
+                </div>
+
+                <div class="item">
+                    <div class="label">Street</div>
+                    <div class="value">{{ user.Street or 'Not Available' }}</div>
+                </div>
+
+                <div class="item">
+                    <div class="label">City</div>
+                    <div class="value">{{ user.City or 'Not Available' }}</div>
+                </div>
+
+                <div class="item">
+                    <div class="label">State</div>
+                    <div class="value">{{ user.State or 'Not Available' }}</div>
+                </div>
+            </div>
+            {% else %}
+                <div class="value empty">No profile data available.</div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

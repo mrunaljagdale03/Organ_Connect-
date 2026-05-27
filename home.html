@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organ Connect | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #C62828;
+            --primary-dark: #8E1B1B;
+            --secondary: #1565C0;
+            --accent: #00897B;
+            --bg: #F8FAFC;
+            --text-dark: #1F2937;
+            --text-soft: #6B7280;
+            --white: #FFFFFF;
+            --line: #E5E7EB;
+            --shadow-main: 0 20px 60px rgba(15, 23, 42, 0.12);
+            --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.08);
+            --gradient-main: linear-gradient(135deg, #C62828 0%, #1565C0 55%, #00897B 100%);
+            --gradient-light: linear-gradient(135deg, rgba(198,40,40,0.08), rgba(21,101,192,0.08), rgba(0,137,123,0.08));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background:
+                radial-gradient(circle at top left, rgba(21, 101, 192, 0.12), transparent 22%),
+                radial-gradient(circle at bottom right, rgba(198, 40, 40, 0.10), transparent 24%),
+                linear-gradient(135deg, #f5f9ff 0%, #f8fbff 45%, #fff8f8 100%);
+            overflow-x: hidden;
+        }
+
+        .app-shell {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 290px 1fr;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            padding: 24px 18px;
+            background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
+            color: var(--white);
+            box-shadow: 12px 0 32px rgba(15, 23, 42, 0.18);
+            z-index: 5;
+        }
+
+        .brand-box {
+            border-radius: 26px;
+            padding: 22px 18px;
+            background: var(--gradient-main);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.18);
+            margin-bottom: 22px;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .brand-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,0.15);
+            font-size: 24px;
+            font-weight: 700;
+            backdrop-filter: blur(8px);
+        }
+
+        .brand-title {
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .brand-subtitle {
+            font-size: 12px;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.92);
+        }
+
+        .profile-box {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 22px;
+            padding: 18px 16px;
+            margin-bottom: 22px;
+        }
+
+        .profile-small {
+            color: rgba(255,255,255,0.68);
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .profile-name {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .side-actions {
+            display: grid;
+            gap: 10px;
+        }
+
+        .side-actions form {
+            margin: 0;
+        }
+
+        .side-btn {
+            width: 100%;
+            border: none;
+            border-radius: 16px;
+            padding: 13px 14px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--white);
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.08);
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .side-btn:hover {
+            transform: translateX(4px);
+            background: linear-gradient(135deg, rgba(198,40,40,0.95), rgba(21,101,192,0.95));
+            box-shadow: 0 12px 24px rgba(21, 101, 192, 0.18);
+        }
+
+        .side-btn.logout {
+            background: rgba(198,40,40,0.18);
+            border-color: rgba(198,40,40,0.22);
+        }
+
+        .sidebar-note {
+            margin-top: 20px;
+            font-size: 12px;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.6);
+            padding: 0 4px;
+        }
+
+        .main {
+            min-height: 100vh;
+            padding: 28px;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            border-radius: 30px;
+            padding: 34px;
+            background: var(--gradient-main);
+            color: var(--white);
+            box-shadow: var(--shadow-main);
+            margin-bottom: 26px;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            top: -70px;
+            right: -30px;
+            background: rgba(255,255,255,0.10);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            bottom: -50px;
+            left: -30px;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 26px;
+        }
+
+        .hero-left h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 46px;
+            line-height: 1.1;
+            margin-bottom: 12px;
+        }
+
+        .hero-left p {
+            max-width: 840px;
+            font-size: 15px;
+            line-height: 1.9;
+            color: rgba(255,255,255,0.92);
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.14);
+            border: 1px solid rgba(255,255,255,0.18);
+            font-weight: 600;
+            font-size: 13px;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(180px, 1fr));
+            gap: 18px;
+        }
+
+        .hero-card {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 22px;
+            padding: 18px;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-card-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,0.18);
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .hero-card h4 {
+            font-size: 15px;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .hero-card p {
+            font-size: 12px;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.88);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(320px, 1fr));
+            gap: 22px;
+        }
+
+        .panel {
+            background: rgba(255,255,255,0.94);
+            border: 1px solid rgba(255,255,255,0.7);
+            border-radius: 26px;
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+            transition: 0.25s ease;
+        }
+
+        .panel:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 36px rgba(15, 23, 42, 0.10);
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 22px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(248,250,252,0.96));
+            border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+        }
+
+        .panel-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 22px;
+            box-shadow: 0 12px 22px rgba(21, 101, 192, 0.16);
+        }
+
+        .icon-user { background: linear-gradient(135deg, #C62828, #E53935); }
+        .icon-search { background: linear-gradient(135deg, #1565C0, #1E88E5); }
+        .icon-add { background: linear-gradient(135deg, #00897B, #26A69A); }
+        .icon-update { background: linear-gradient(135deg, #6D28D9, #8B5CF6); }
+        .icon-remove { background: linear-gradient(135deg, #EF6C00, #FB8C00); }
+        .icon-stats { background: linear-gradient(135deg, #0F766E, #0891B2); }
+
+        .panel-head h3 {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .panel-head p {
+            font-size: 13px;
+            color: var(--text-soft);
+            line-height: 1.6;
+        }
+
+        .panel-body {
+            padding: 22px;
+        }
+
+        .action-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .action-list form {
+            margin: 0;
+        }
+
+        .action-btn {
+            width: 100%;
+            text-align: left;
+            padding: 16px 18px;
+            border-radius: 18px;
+            border: 1px solid var(--line);
+            background: linear-gradient(180deg, #ffffff, #f8fbff);
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
+            cursor: pointer;
+            transition: 0.25s ease;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            background: var(--gradient-light);
+            border-color: rgba(21, 101, 192, 0.18);
+            box-shadow: 0 14px 24px rgba(21, 101, 192, 0.10);
+        }
+
+        .action-btn span {
+            display: block;
+            margin-top: 4px;
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--text-soft);
+        }
+
+        .footer-note {
+            margin-top: 28px;
+            text-align: center;
+            color: var(--text-soft);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .footer-note strong {
+            color: var(--primary);
+        }
+
+        @media (max-width: 1280px) {
+            .hero-stats {
+                grid-template-columns: repeat(2, minmax(180px, 1fr));
+            }
+        }
+
+        @media (max-width: 1100px) {
+            .app-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: relative;
+                height: auto;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-left h1 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .main {
+                padding: 18px;
+            }
+
+            .hero {
+                padding: 24px 18px;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-left h1 {
+                font-size: 30px;
+            }
+
+            .panel-head,
+            .panel-body {
+                padding: 18px;
+            }
+        }
+		.user-management-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.user-management-stack form {
+    margin: 0;
+}
+
+.user-management-card {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 20px;
+    border: 1px solid #E5E7EB;
+    border-radius: 20px;
+    background: linear-gradient(180deg, #ffffff, #f8fbff);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: left;
+}
+
+.user-management-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 28px rgba(15, 23, 42, 0.08);
+}
+
+.user-management-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.view-icon {
+    background: linear-gradient(135deg, #1565C0, #42A5F5);
+}
+
+.update-icon {
+    background: linear-gradient(135deg, #00897B, #26A69A);
+}
+
+.delete-icon {
+    background: linear-gradient(135deg, #C62828, #EF5350);
+}
+
+.user-management-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1F2937;
+    margin-bottom: 4px;
+}
+
+.user-management-text {
+    font-size: 13px;
+    color: #6B7280;
+    line-height: 1.6;
+}
+
+.view-card:hover {
+    border-color: #1565C0;
+    background: linear-gradient(135deg, rgba(21,101,192,0.08), #ffffff);
+}
+
+.update-card:hover {
+    border-color: #00897B;
+    background: linear-gradient(135deg, rgba(0,137,123,0.08), #ffffff);
+}
+
+.delete-card:hover {
+    border-color: #C62828;
+    background: linear-gradient(135deg, rgba(198,40,40,0.08), #ffffff);
+}
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand-box">
+                <div class="brand-row">
+                    <div class="brand-icon">❤</div>
+                    <div class="brand-title">Organ Connect</div>
+                </div>
+                <div class="brand-subtitle">
+                    Organ Donation and Procurement Management System with a premium healthcare-style dashboard.
+                </div>
+            </div>
+
+            <div class="profile-box">
+                <div class="profile-small">Signed in as</div>
+                <div class="profile-name">{{ session.get('username') }}</div>
+
+                <div class="side-actions">
+                    <form action="/home">
+                        <button class="side-btn" type="submit">🏠 Dashboard Home</button>
+                    </form>
+
+                    <form action="/search_detail" method="POST">
+                        <button class="side-btn" type="submit">👤 User Details</button>
+                    </form>
+
+                    <form action="/statistics" method="POST">
+                        <button class="side-btn" type="submit">📊 Statistics</button>
+                    </form>
+
+                    <form action="/logout">
+                        <button class="side-btn logout" type="submit">↩ Logout</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="sidebar-note">
+                Built for an impactful DBMS project presenrofessional interface.
+            </div>
+        </aside>
+
+        <main class="main">
+            <section class="hero">
+                <div class="hero-content">
+                    <div class="hero-top">
+                        <div class="hero-left">
+                            <h1>Healthcare Dashboard</h1>
+                            <p>
+                                Welcome back, <strong>{{ session.get('username') }}</strong>. Manage users, patients, donors,
+                                doctors, organizations, and transplant operations from one clean full-screen control panel.
+                            </p>
+                        </div>
+
+                        <div class="hero-pill">🛡 Admin Control Active</div>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="hero-card">
+                            <div class="hero-card-icon">👥</div>
+                            <h4>User & Patient Records</h4>
+                            <p>Handle records, personal details, and related healthcare information in one place.</p>
+                        </div>
+
+                        <div class="hero-card">
+                            <div class="hero-card-icon">🫀</div>
+                            <h4>Donor & Organ Flow</h4>
+                            <p>Track organ donation, available organs, and transplantation workflow clearly.</p>
+                        </div>
+
+                        <div class="hero-card">
+                            <div class="hero-card-icon">🏥</div>
+                            <h4>Medical Network</h4>
+                            <p>Manage organizations, doctors, contact records, and operational structure smoothly.</p>
+                        </div>
+
+                        <div class="hero-card">
+                            <div class="hero-card-icon">📈</div>
+                            <h4>Project Presentation Ready</h4>
+                            <p>Organ Connect is not just a platform, 
+                            but a step towards building a future where no life is 
+                            lost due to the lack of timely organ availability..</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dashboard-grid">
+                <div class="panel">
+    <div class="panel-head">
+        <div class="panel-icon icon-user">👤</div>
+        <div>
+            <h3>User Management</h3>
+            <p>Access user records through dedicated actions for better clarity and control.</p>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="user-management-stack">
+            <form action="/search_detail" method="POST">
+                <button class="user-management-card view-card" type="submit">
+                    <div class="user-management-icon view-icon">👁</div>
+                    <div class="user-management-content">
+                        <div class="user-management-title">View Users</div>
+                        <div class="user-management-text">Browse complete user information.</div>
+                    </div>
+                </button>
+            </form>
+
+            <form action="/search_detail" method="POST">
+                <button class="user-management-card update-card" type="submit">
+                    <div class="user-management-icon update-icon">✏</div>
+                    <div class="user-management-content">
+                        <div class="user-management-title">Update Users</div>
+                        <div class="user-management-text">Edit and manage existing records.</div>
+                    </div>
+                </button>
+            </form>
+
+            <form action="/search_detail" method="POST">
+                <button class="user-management-card delete-card" type="submit">
+                    <div class="user-management-icon delete-icon">🗑</div>
+                    <div class="user-management-content">
+                        <div class="user-management-title">Delete Users</div>
+                        <div class="user-management-text">Remove user records from the system.</div>
+                    </div>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+                <div class="panel">
+                    <div class="panel-head">
+                        <div class="panel-icon icon-search">🔎</div>
+                        <div>
+                            <h3>Search Records</h3>
+                            <p>Access table data quickly across all major modules of the system.</p>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="action-list">
+                            <form action="/search_User_details" method="POST">
+                                <button class="action-btn" type="submit">Search User Details<span>Browse all user records.</span></button>
+                            </form>
+                            <form action="/search_Patient_details" method="POST">
+                                <button class="action-btn" type="submit">Search Patient Details<span>View patient data and requirements.</span></button>
+                            </form>
+                            <form action="/search_Donor_details" method="POST">
+                                <button class="action-btn" type="submit">Search Donor Details<span>Review donor records and donation details.</span></button>
+                            </form>
+                            <form action="/search_Organ_details" method="POST">
+                                <button class="action-btn" type="submit">Search Organ Details<span>See available organs and related donors.</span></button>
+                            </form>
+                            <form action="/search_Organization_details" method="POST">
+                                <button class="action-btn" type="submit">Search Organization Details<span>View organizations and approvals.</span></button>
+                            </form>
+                            <form action="/search_Organization_head_details" method="POST">
+                                <button class="action-btn" type="submit">Search Organization Head Details<span>Check head-level organizational records.</span></button>
+                            </form>
+                            <form action="/search_Doctor_details" method="POST">
+                                <button class="action-btn" type="submit">Search Doctor Details<span>Browse doctors and department information.</span></button>
+                            </form>
+                            <form action="/search_Transaction" method="POST">
+                                <button class="action-btn" type="submit">Search Transaction Details<span>Review transplant transactions and outcomes.</span></button>
+                            </form>
+                            <form action="/search_log" method="POST">
+                                <button class="action-btn" type="submit">Search Log Details<span>Open system log and trigger activity records.</span></button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head">
+                        <div class="panel-icon icon-add">＋</div>
+                        <div>
+                            <h3>Add Records</h3>
+                            <p>Create new entities across your organ donation management workflow.</p>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="action-list">
+                            <form action="/add_User_page" method="POST">
+                                <button class="action-btn" type="submit">Add User<span>Create a new user record.</span></button>
+                            </form>
+                            <form action="/add_User_phone_no_page" method="POST">
+                                <button class="action-btn" type="submit">Add User Phone Number<span>Attach contact numbers to users.</span></button>
+                            </form>
+                            <form action="/add_Patient_page" method="POST">
+                                <button class="action-btn" type="submit">Add Patient<span>Register a patient and organ requirement.</span></button>
+                            </form>
+                            <form action="/add_Donor_page" method="POST">
+                                <button class="action-btn" type="submit">Add Donor<span>Add new donor details into the system.</span></button>
+                            </form>
+                            <form action="/add_Doctor_page" method="POST">
+                                <button class="action-btn" type="submit">Add Doctor<span>Create doctor profile and department info.</span></button>
+                            </form>
+                            <form action="/add_Doctor_phone_no_page" method="POST">
+                                <button class="action-btn" type="submit">Add Doctor Phone Number<span>Store doctor contact details.</span></button>
+                            </form>
+                            <form action="/add_Organization_page" method="POST">
+                                <button class="action-btn" type="submit">Add Organization<span>Register a new healthcare organization.</span></button>
+                            </form>
+                            <form action="/add_Organization_phone_no_page" method="POST">
+                                <button class="action-btn" type="submit">Add Organization Phone Number<span>Save organization contact records.</span></button>
+                            </form>
+                            <form action="/add_Organization_head_page" method="POST">
+                                <button class="action-btn" type="submit">Add Organization Head<span>Add management head information.</span></button>
+                            </form>
+                            <form action="/add_Transaction_page" method="POST">
+                                <button class="action-btn" type="submit">Add Transaction<span>Create transplant transaction records.</span></button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head">
+                        <div class="panel-icon icon-update">✎</div>
+                        <div>
+                            <h3>Update Records</h3>
+                            <p>Edit important details without changing the existing backend logic.</p>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="action-list">
+                            <form action="/update_user_page" method="POST">
+                                <button class="action-btn" type="submit">Update User<span>Modify user profile and medical details.</span></button>
+                            </form>
+                            <form action="/update_doctor_page" method="POST">
+                                <button class="action-btn" type="submit">Update Doctor<span>Edit doctor information and organization link.</span></button>
+                            </form>
+                            <form action="/update_organization_page" method="POST">
+                                <button class="action-btn" type="submit">Update Organization<span>Change organization details and approval data.</span></button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head">
+                        <div class="panel-icon icon-remove">🗑</div>
+                        <div>
+                            <h3>Remove Records</h3>
+                            <p>Delete records carefully through dedicated remove pages.</p>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="action-list">
+                            <form action="/remove_user" method="POST">
+                                <button class="action-btn" type="submit">Remove User<span>Delete user information from the database.</span></button>
+                            </form>
+                            <form action="/remove_patient" method="POST">
+                                <button class="action-btn" type="submit">Remove Patient<span>Delete patient-related records safely.</span></button>
+                            </form>
+                            <form action="/remove_donor" method="POST">
+                                <button class="action-btn" type="submit">Remove Donor<span>Remove donor records and linked details.</span></button>
+                            </form>
+                            <form action="/remove_doctor" method="POST">
+                                <button class="action-btn" type="submit">Remove Doctor<span>Delete doctor entries from the system.</span></button>
+                            </form>
+                            <form action="/remove_organization" method="POST">
+                                <button class="action-btn" type="submit">Remove Organization<span>Remove healthcare organization records.</span></button>
+                            </form>
+                            <form action="/remove_organization_head" method="POST">
+                                <button class="action-btn" type="submit">Remove Organization Head<span>Delete organization head information.</span></button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head">
+                        <div class="panel-icon icon-stats">📊</div>
+                        <div>
+                            <h3>Statistics</h3>
+                            <p>Open analytics and graphical summaries for your project demo.</p>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="action-list">
+                            <form action="/statistics" method="POST">
+                                <button class="action-btn" type="submit">Open Statistics Dashboard<span>View charts and transplantation statistics.</span></button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="footer-note">
+               <strong>to streamline organ donation, enhance coordination, and save lives through technology.</strong>.
+            </div>
+        </main>
+    </div>
+</body>
+</html>

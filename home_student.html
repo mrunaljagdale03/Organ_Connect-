@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Details | Organ Connect</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #C62828;
+    --secondary: #1565C0;
+    --accent: #00897B;
+    --line: #E5E7EB;
+    --text-dark: #1F2937;
+    --text-muted: #6B7280;
+    --shadow: 0 10px 24px rgba(0,0,0,0.08);
+    --gradient: linear-gradient(135deg, #C62828 0%, #1565C0 55%, #00897B 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f5f9ff, #fff8f8);
+}
+
+/* NAVBAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 25px;
+    background: #0f172a;
+}
+
+.top-btn {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+}
+
+/* CONTAINER */
+.page {
+    max-width: 900px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+/* HERO */
+.hero {
+    background: var(--gradient);
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+}
+
+/* ALERT */
+.alert {
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.error {
+    background: #fdecea;
+    color: #C62828;
+}
+
+/* CARD */
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+/* TABLE */
+.table-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.label {
+    font-weight: 600;
+    color: var(--secondary);
+}
+
+.value {
+    color: var(--text-dark);
+}
+
+/* WARDEN */
+.sub-table {
+    margin-top: 10px;
+    padding-left: 10px;
+}
+
+.sub-item {
+    background: #f1f5ff;
+    padding: 8px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+}
+
+/* EMPTY */
+.empty {
+    text-align: center;
+    color: gray;
+    padding: 20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="topbar">
+    <form action="/contact_admin">
+        <button class="top-btn">Contact Admin</button>
+    </form>
+
+    <div>
+        <span style="color:white;">Hi {{session.get('username')}}!</span>
+        <form action="/logout" style="display:inline;">
+            <button class="top-btn">Logout</button>
+        </form>
+    </div>
+</div>
+
+<div class="page">
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>User Details</h1>
+        <p>View your complete profile and related information.</p>
+    </div>
+
+    {% if not_found == True %}
+        <div class="alert error">❌ Sorry! You are not present in the database.</div>
+    {% else %}
+
+    <div class="card">
+
+        {% for i in range(0,fields | length) %}
+        <div class="table-row">
+            <div class="label">{{fields[i]}}</div>
+            <div class="value">{{res[i]}}</div>
+        </div>
+        {% endfor %}
+
+        {% if warden_found %}
+        <div class="table-row">
+            <div class="label">Warden</div>
+            <div class="value">
+                <div class="sub-table">
+                    {% for i in range(0,warden_list | length) %}
+                        <div class="sub-item">{{warden_list[i][0]}}</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

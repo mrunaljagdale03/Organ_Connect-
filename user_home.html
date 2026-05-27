@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard | Organ Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--gradient:linear-gradient(135deg,#C62828 0%,#1565C0 55%,#00897B 100%);--shadow:0 10px 24px rgba(0,0,0,0.08)}
+        *{margin:0;padding:0;box-sizing:border-box} body{font-family:Poppins,sans-serif;background:linear-gradient(135deg,#f5f9ff,#fff8f8)}
+        .topbar{display:flex;justify-content:space-between;padding:16px 28px;background:#0f172a;flex-wrap:wrap;gap:12px}.top-btn{background:rgba(255,255,255,.1);color:#fff;border:none;border-radius:10px;padding:10px 16px;cursor:pointer}
+        .page{max-width:1200px;margin:auto;padding:30px 20px 40px}.hero{background:var(--gradient);color:#fff;border-radius:22px;padding:30px;box-shadow:var(--shadow);margin-bottom:24px}
+        .hero h1{font-family:"Playfair Display",serif;font-size:36px;margin-bottom:8px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+        .card{background:#fff;border-radius:20px;padding:24px;box-shadow:var(--shadow);transition:.25s ease}.card:hover{transform:translateY(-4px)}.icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;font-size:22px;margin-bottom:14px}
+        .p{background:linear-gradient(135deg,#1565C0,#42A5F5)}.d{background:linear-gradient(135deg,#00897B,#26A69A)}.r{background:linear-gradient(135deg,#C62828,#EF5350)}
+        .card h3{font-size:20px;margin-bottom:8px}.card p{color:#6B7280;font-size:14px;line-height:1.7;margin-bottom:18px}.btn{display:inline-block;text-decoration:none;border:none;border-radius:12px;padding:12px 16px;font-weight:600;cursor:pointer;background:var(--gradient);color:#fff}
+        @media (max-width:900px){.grid{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div style="color:white;font-weight:600;">Hi {{ username }}!</div>
+        <div>
+            <a href="/contact_admin_page"><button class="top-btn">Contact Admin</button></a>
+            <form action="/logout" style="display:inline;"><button class="top-btn">Logout</button></form>
+        </div>
+    </div>
+    <div class="page">
+        <div class="hero">
+            <h1>User Dashboard</h1>
+            <p>Access your personal profile, register as a donor, or submit an organ request in one simple dashboard.</p>
+        </div>
+        <div class="grid">
+            <div class="card"><div class="icon p">👤</div><h3>View Profile</h3><p>Check your registered personal information and stored account details.</p><a class="btn" href="/user_profile">Open Profile</a></div>
+            <div class="card"><div class="icon d">🫀</div><h3>Become Donor</h3><p>Register yourself as an organ donor and submit donation details to the hospital system.</p><a class="btn" href="/donate_organ_page">Donate Organ</a></div>
+            <div class="card"><div class="icon r">📋</div><h3>Request Organ</h3><p>Submit an organ request as a patient with the required medical reason and doctor details.</p><a class="btn" href="/request_organ_page">Request Organ</a></div>
+        </div>
+    </div>
+</body>
+</html>

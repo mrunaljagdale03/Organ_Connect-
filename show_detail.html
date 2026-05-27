@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Details | Organ Connect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #C62828;
+            --secondary: #1565C0;
+            --accent: #00897B;
+            --bg-light: #F8FAFC;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-dark: #1F2937;
+            --text-muted: #6B7280;
+            --line: #E5E7EB;
+            --white: #FFFFFF;
+            --shadow-main: 0 20px 50px rgba(15, 23, 42, 0.12);
+            --shadow-soft: 0 10px 24px rgba(15, 23, 42, 0.07);
+            --gradient-main: linear-gradient(135deg, #C62828 0%, #1565C0 55%, #00897B 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background:
+                radial-gradient(circle at top left, rgba(21, 101, 192, 0.12), transparent 24%),
+                radial-gradient(circle at bottom right, rgba(198, 40, 40, 0.10), transparent 26%),
+                linear-gradient(135deg, #f5f9ff 0%, #f8fbff 45%, #fff8f8 100%);
+        }
+
+        .topbar {
+            width: 100%;
+            padding: 18px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            background: rgba(15, 23, 42, 0.92);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+        }
+
+        .topbar-left,
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .top-btn {
+            border: none;
+            border-radius: 14px;
+            padding: 11px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            color: var(--white);
+            background: rgba(255,255,255,0.10);
+            border: 1px solid rgba(255,255,255,0.10);
+        }
+
+        .top-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, rgba(198,40,40,0.95), rgba(21,101,192,0.95));
+            box-shadow: 0 12px 22px rgba(21, 101, 192, 0.16);
+        }
+
+        .user-chip {
+            color: rgba(255,255,255,0.88);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px 50px;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            border-radius: 30px;
+            background: var(--gradient-main);
+            padding: 34px 30px;
+            color: var(--white);
+            box-shadow: var(--shadow-main);
+            margin-bottom: 28px;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            top: -70px;
+            right: -30px;
+            background: rgba(255,255,255,0.10);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            left: -30px;
+            bottom: -50px;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            line-height: 1.1;
+            margin-bottom: 12px;
+        }
+
+        .hero-text {
+            max-width: 760px;
+            font-size: 15px;
+            line-height: 1.9;
+            color: rgba(255,255,255,0.92);
+        }
+
+        .empty-state {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.75);
+            box-shadow: var(--shadow-soft);
+            border-radius: 24px;
+            padding: 36px 28px;
+            text-align: center;
+        }
+
+        .empty-state h3 {
+            font-size: 26px;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .empty-state p {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .section {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.75);
+            box-shadow: var(--shadow-soft);
+            border-radius: 26px;
+            overflow: hidden;
+        }
+
+        .section-head {
+            padding: 20px 24px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(248,250,252,0.96));
+            border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+        }
+
+        .section-head h3 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .section-head p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .section-body {
+            padding: 22px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .detail-card {
+            background: linear-gradient(180deg, #ffffff, #f8fbff);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 16px 18px;
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .detail-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+
+        .detail-value {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-dark);
+            word-break: break-word;
+        }
+
+        .phone-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .phone-chip {
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(21,101,192,0.10), rgba(255,255,255,1));
+            border: 1px solid rgba(21,101,192,0.14);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        @media (max-width: 900px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: 34px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .topbar {
+                padding: 16px;
+            }
+
+            .page {
+                padding: 20px 14px 34px;
+            }
+
+            .hero {
+                padding: 26px 18px;
+            }
+
+            .hero-title {
+                font-size: 28px;
+            }
+
+            .section-body,
+            .section-head {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="topbar-left">
+            <form action="/home">
+                <button class="top-btn" type="submit">🏠 Home</button>
+            </form>
+        </div>
+
+        <div class="topbar-right">
+            <div class="user-chip">Hi {{session.get('username')}}!</div>
+            <form action="/logout">
+                <button class="top-btn" type="submit">↩ Logout</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="page">
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">User Detail Summary</h1>
+                <p class="hero-text">
+                    Review the selected user’s complete profile and registered contact information in a clean,
+                    structured healthcare-style layout.
+                </p>
+            </div>
+        </section>
+
+        {% if not_found == True %}
+            <div class="empty-state">
+                <h3>Sorry! Record Not Found</h3>
+                <p>
+                    The requested user details are not available in the system.
+                    Please go back and try another valid User ID.
+                </p>
+            </div>
+        {% else %}
+            <section class="section">
+                <div class="section-head">
+                    <h3>User Details</h3>
+                    <p>Core user profile and registered phone numbers.</p>
+                </div>
+                <div class="section-body">
+                    <div class="details-grid">
+                        {% for i in range(0,fields | length) %}
+                            <div class="detail-card">
+                                <div class="detail-label">{{ fields[i] }}</div>
+                                <div class="detail-value">{{ res[i] }}</div>
+                            </div>
+                        {% endfor %}
+
+                        <div class="detail-card">
+                            <div class="detail-label">Phone Numbers</div>
+                            <div class="detail-value">
+                                <div class="phone-list">
+                                    {% for phone in phone_no %}
+                                        <div class="phone-chip">{{ phone[1] }}</div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        {% endif %}
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f9ff, #fff5f5);
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: #111827;
+            color: white;
+        }
+
+        .nav-btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 10px;
+            background: #1f2937;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #C62828, #1565C0);
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #C62828, #1565C0);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 20px;
+            margin: 30px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        /* INPUT */
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            margin-bottom: 20px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #1565C0;
+        }
+
+        /* BUTTONS (VERTICAL CARDS) */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.3s;
+            background: #f9fafb;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .icon {
+            font-size: 20px;
+            padding: 12px;
+            border-radius: 10px;
+            color: white;
+        }
+
+        .view { background: #1565C0; }
+        .update { background: #00897B; }
+        .delete { background: #C62828; }
+
+        .text strong {
+            display: block;
+            font-size: 15px;
+        }
+
+        .text span {
+            font-size: 12px;
+            color: #555;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <form action="/home">
+            <button class="nav-btn">🏠 Home</button>
+        </form>
+
+        <div>
+            Hi {{session.get('username')}}!
+            <form action="/logout" style="display:inline;">
+                <button class="nav-btn">Logout</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>User Management Panel</h1>
+        <p>Access, update, and manage user records through a simple and powerful interface.</p>
+    </div>
+
+    <!-- FORM -->
+    <form action="/show_update_detail" method="POST">
+        <div class="container">
+
+            <label>User ID</label>
+            <input type="number" name="User_ID" placeholder="Enter User ID" required>
+
+            <div class="btn-group">
+
+                <!-- VIEW -->
+                <button class="action-btn" type="submit" name="show">
+                    <div class="icon view">👁</div>
+                    <div class="text">
+                        <strong>View User</strong>
+                        <span>See complete user details</span>
+                    </div>
+                </button>
+
+                <!-- UPDATE -->
+                <button class="action-btn" type="submit" name="update">
+                    <div class="icon update">✏</div>
+                    <div class="text">
+                        <strong>Update User</strong>
+                        <span>Edit existing user information</span>
+                    </div>
+                </button>
+
+                <!-- DELETE -->
+                <button class="action-btn" type="submit" name="delete">
+                    <div class="icon delete">🗑</div>
+                    <div class="text">
+                        <strong>Delete User</strong>
+                        <span>Remove user from system</span>
+                    </div>
+                </button>
+
+            </div>
+
+        </div>
+    </form>
+
+</body>
+</html>

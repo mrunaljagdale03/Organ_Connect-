@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Details | Organ Connect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #C62828;
+            --secondary: #1565C0;
+            --accent: #00897B;
+            --bg-light: #F8FAFC;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-dark: #1F2937;
+            --text-muted: #6B7280;
+            --line: #E5E7EB;
+            --white: #FFFFFF;
+            --shadow-main: 0 20px 50px rgba(15, 23, 42, 0.12);
+            --shadow-soft: 0 10px 24px rgba(15, 23, 42, 0.07);
+            --gradient-main: linear-gradient(135deg, #C62828 0%, #1565C0 55%, #00897B 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background:
+                radial-gradient(circle at top left, rgba(21, 101, 192, 0.12), transparent 24%),
+                radial-gradient(circle at bottom right, rgba(198, 40, 40, 0.10), transparent 26%),
+                linear-gradient(135deg, #f5f9ff 0%, #f8fbff 45%, #fff8f8 100%);
+        }
+
+        .topbar {
+            width: 100%;
+            padding: 18px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            background: rgba(15, 23, 42, 0.92);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+        }
+
+        .topbar-left,
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .top-btn {
+            border: none;
+            border-radius: 14px;
+            padding: 11px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            color: var(--white);
+            background: rgba(255,255,255,0.10);
+            border: 1px solid rgba(255,255,255,0.10);
+        }
+
+        .top-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, rgba(198,40,40,0.95), rgba(21,101,192,0.95));
+            box-shadow: 0 12px 22px rgba(21, 101, 192, 0.16);
+        }
+
+        .user-chip {
+            color: rgba(255,255,255,0.88);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 20px 50px;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            border-radius: 30px;
+            background: var(--gradient-main);
+            padding: 34px 30px;
+            color: var(--white);
+            box-shadow: var(--shadow-main);
+            margin-bottom: 28px;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            top: -70px;
+            right: -30px;
+            background: rgba(255,255,255,0.10);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            left: -30px;
+            bottom: -50px;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            line-height: 1.1;
+            margin-bottom: 12px;
+        }
+
+        .hero-text {
+            max-width: 760px;
+            font-size: 15px;
+            line-height: 1.9;
+            color: rgba(255,255,255,0.92);
+        }
+
+        .empty-state {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.75);
+            box-shadow: var(--shadow-soft);
+            border-radius: 24px;
+            padding: 36px 28px;
+            text-align: center;
+        }
+
+        .empty-state h3 {
+            font-size: 26px;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .empty-state p {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .form-section {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.75);
+            box-shadow: var(--shadow-soft);
+            border-radius: 26px;
+            overflow: hidden;
+        }
+
+        .form-head {
+            padding: 22px 24px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(248,250,252,0.96));
+            border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+        }
+
+        .form-head h3 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .form-head p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .form-body {
+            padding: 24px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .field-card {
+            background: linear-gradient(180deg, #ffffff, #f8fbff);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .field-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .field-input {
+            width: 100%;
+            height: 50px;
+            border-radius: 14px;
+            border: 1.5px solid var(--line);
+            padding: 0 14px;
+            font-size: 15px;
+            color: var(--text-dark);
+            background: #fff;
+            transition: all 0.25s ease;
+            outline: none;
+        }
+
+        .field-input:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 4px rgba(21, 101, 192, 0.10);
+        }
+
+        .field-input[readonly] {
+            background: #EEF4FF;
+            color: #475569;
+            cursor: not-allowed;
+            font-weight: 600;
+        }
+
+        .submit-wrap {
+            margin-top: 26px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .submit-btn {
+            border: none;
+            border-radius: 18px;
+            padding: 15px 28px;
+            min-width: 220px;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--white);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            box-shadow: 0 14px 28px rgba(21, 101, 192, 0.18);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 32px rgba(21, 101, 192, 0.24);
+        }
+
+        @media (max-width: 900px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: 34px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .topbar {
+                padding: 16px;
+            }
+
+            .page {
+                padding: 20px 14px 34px;
+            }
+
+            .hero {
+                padding: 26px 18px;
+            }
+
+            .hero-title {
+                font-size: 28px;
+            }
+
+            .form-body,
+            .form-head {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="topbar-left">
+            <form action="/home">
+                <button class="top-btn" type="submit">🏠 Home</button>
+            </form>
+        </div>
+
+        <div class="topbar-right">
+            <div class="user-chip">Hi {{session.get('username')}}!</div>
+            <form action="/logout">
+                <button class="top-btn" type="submit">↩ Logout</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="page">
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Update User Details</h1>
+                <p class="hero-text">
+                    Edit the selected user’s information through a cleaner and more structured update form.
+                    The user ID remains locked to preserve the primary record identity.
+                </p>
+            </div>
+        </section>
+
+        {% if not_found == True %}
+            <div class="empty-state">
+                <h3>Sorry! Record Not Found</h3>
+                <p>
+                    The requested user details are not available in the system.
+                    Please go back and search for a valid User ID.
+                </p>
+            </div>
+        {% else %}
+            <section class="form-section">
+                <div class="form-head">
+                    <h3>Edit User Information</h3>
+                    <p>Update the fields below and submit to save the changes.</p>
+                </div>
+
+                <div class="form-body">
+                    <form action="/update_details" method="POST">
+                        <div class="form-grid">
+                            <div class="field-card">
+                                <label class="field-label">{{ fields[0] }}</label>
+                                <input class="field-input" value="{{ res[0] }}" name="{{ fields[0] }}" readonly>
+                            </div>
+
+                            {% for i in range(1, fields | length) %}
+                                <div class="field-card">
+                                    <label class="field-label">{{ fields[i] }}</label>
+                                    <input class="field-input" value="{{ res[i] }}" name="{{ fields[i] }}">
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="submit-wrap">
+                            <button class="submit-btn" type="submit">Update Details</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        {% endif %}
+    </div>
+
+</body>
+</html>
